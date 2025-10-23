@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'items/form_base.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2>{% block encabezado_form %}{% endblock encabezado_form %}</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {% block campos_form %}{% endblock campos_form %}
+        <button type="submit" class="btn-submit">Guardar</button>
+    </form>
+</div>
+{% endblock %}

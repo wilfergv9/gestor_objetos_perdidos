@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="{% static 'items/base.css' %}">
+    <link rel="stylesheet" href="{% static 'items/styles.css' %}">
+
+    {% block extra_head %}
+    {% endblock extra_head %}
+</head>
+
+<body>
+    <main>
+        <header>
+            {% if user.is_authenticated %}
+                <h1>Objetos Perdidos - {{ user.username }}</h1>
+            {% else %}
+                <h1>Objetos Perdidos</h1>
+            {% endif %}
+        </header>
+
+        <nav id="navbar">
+            <ul>
+                <li><a href="{% url 'lista_objetos' %}">Inicio</a></li>
+
+                {% if user.is_authenticated %}
+                    <li><a href="{% url 'crear_objeto' %}">Publicar</a></li>
+                {% endif %}
+
+                {% if user.is_staff or user.is_superuser %}
+                    <li><a href="{% url 'admin:index' %}">Administración</a></li>
+                {% endif %}
+    
+                {% if user.is_authenticated %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'perfil_usuario' user.username %}">Mi Perfil</a>
+                    </li>
+
+                {% endif %}
+            </ul>
+
+
+
+
+            <div>
+                {% if user.is_authenticated %}
+                    <p>
+                        <a href="{% url 'logout' %}" class="nav-link">Salir</a>
+                    </p>
+                {% else %}
+                    <a href="{% url 'login' %}">Iniciar Sesión</a> |
+                    <a href="{% url 'register' %}">Registrarse</a>
+                {% endif %}
+            </div>
+        </nav>
+
+        <section class="page_content">
+            {% block content %}
+            {% endblock content %}
+        </section>
+
+        <footer>
+            <p>Proyecto Objetos Perdidos - Wilmer Gómez</p>
+        </footer>
+    </main>
+
+    {% block extrajs %}
+    {% endblock extrajs %}
+</body>
+
+</html>

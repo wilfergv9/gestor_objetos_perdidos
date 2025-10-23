@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block extra_head %}
+<title>Detalle Objeto</title>
+{% endblock extra_head %}
+{% block content %}
+<h2>{{ objeto.titulo }}</h2>
+<p>{{ objeto.descripcion }}</p>
+<p><strong>Estado:</strong> {% if objeto.encontrado %}✅ Encontrado{% else %}❌ Perdido{% endif %}</p>
+<p><small class="text-muted">Publicado por <a href="{% url 'perfil_usuario' objeto.usuario.username %}">{{ objeto.usuario.username }}</a> — {{ objeto.fecha_publicacion|date:"d M Y" }}</small></p>
+
+{% if user == objeto.usuario or user.is_superuser %}
+    <div class="acciones-objeto">
+        <a href="{% url 'editar_objeto' objeto.id %}" class="btn btn-warning btn-sm">Editar</a>
+        <a href="{% url 'eliminar_objeto' objeto.id %}" class="btn btn-danger btn-sm">Eliminar</a>
+    </div>
+{% endif %}
+
+
+
+<hr>
+<h4>Comentarios</h4>
+{% for comentario in comentarios %}
+  <div class="mb-2">
+    <strong><a href="{% url 'perfil_usuario' comentario.usuario.username %}">{{ comentario.usuario.username }}</a></strong> dijo el {{ comentario.fecha|date:"d M Y H:i" }}:
+    <p>{{ comentario.texto }}</p>
+
+    {% if user == comentario.usuario or user.is_superuser %}
+      <form action="{% url 'eliminar_comentario' comentario.id %}" method="get" style="display:inline;">
+      <button type="submit" class="btn btn-danger btn-sm">Eliminar</button>
+      </form>
+    {% endif %}
+
+  </div>
+{% empty %}
+  <p>No hay comentarios aún.</p>
+{% endfor %}
+
+
+{% if user.is_authenticated %}
+  <hr>
+  <h5>Dejar un comentario</h5>
+  <form method="post">
+    {% csrf_token %}
+    {{ form_comentario.as_p }}
+    <button type="submit" class="btn btn-primary btn-sm">Enviar</button>
+  </form>
+{% else %}
+  <p><a href="{% url 'login' %}">Inicia sesión</a> para dejar un comentario.</p>
+{% endif %}
+{% endblock %}

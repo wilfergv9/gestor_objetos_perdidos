@@ -1,0 +1,44 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f6f7fb;
+}
+
+.editar-container {
+    max-width: 500px;
+    margin: 50px auto;
+    background-color: white;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.editar-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+.editar-container label {
+    display: block;
+    font-weight: 600;
+    margin-top: 10px;
+    color: #555;
+}
+
+.editar-container input[type="text"],
+.editar-container textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    transition: border-color 0.2s ease;
+}
+
+.editar-container input[type="text"]:focus,
+.editar-container textarea:focus {
+    border-color: #007bff;
+    outline: none;
+}

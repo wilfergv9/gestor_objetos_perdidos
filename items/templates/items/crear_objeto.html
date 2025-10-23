@@ -1,0 +1,14 @@
+{% extends 'items/form_base.html' %}
+
+{% block extra_head %}
+    {{ block.super }}  
+    <title>Publicar objeto</title>
+{% endblock extra_head %}
+
+{% block encabezado_form %}Publicar un nuevo objeto{% endblock encabezado_form %}
+
+{% block campos_form %}
+    {{ form.titulo.label_tag }} {{ form.titulo }}
+    {{ form.descripcion.label_tag }} {{ form.descripcion }}
+{% endblock campos_form %}
+

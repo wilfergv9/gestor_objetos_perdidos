@@ -1,0 +1,9 @@
+{% extends 'items/form_base.html' %}
+
+{% block encabezado_form %}Editar Objeto{% endblock encabezado_form %}
+
+{% block campos_form %}
+    {{ form.titulo.label_tag }} {{ form.titulo }}
+    {{ form.descripcion.label_tag }} {{ form.descripcion }}
+    {{ form.encontrado.label_tag }} {{ form.encontrado }}
+{% endblock campos_form %}

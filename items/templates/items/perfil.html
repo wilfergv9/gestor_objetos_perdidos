@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block extra_head %}
+<title>Perfil de {{ usuario.username }}</title>
+{% endblock %}
+
+{% block content %}
+<div class="perfil-container">
+    <h2>Perfil de {{ usuario.username }}</h2>
+    <p><strong>Email:</strong> {{ usuario.email|default:"No registrado" }}</p>
+    <p><strong>Fecha de registro:</strong> {{ usuario.date_joined|date:"d M Y" }}</p>
+
+    <hr>
+    <h3>Publicaciones de {{ usuario.username }}</h3>
+
+    {% for objeto in objetos %}
+    <div class="card mb-3">
+        <div class="card-body">
+            <h5>{{ objeto.titulo }}</h5>
+            <p>{{ objeto.descripcion|truncatewords:20 }}</p>
+            <a href="{% url 'detalle_objeto' objeto.id %}" class="btn btn-sm btn-primary">Ver detalle</a>
+        </div>
+    </div>
+    {% empty %}
+    <p>Este usuario no tiene publicaciones.</p>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block extra_head %}
+<title>Eliminar Comentario</title>
+{% endblock extra_head %}
+{% block content %}
+<div class="container text-center mt-5">
+  <h2>¿Seguro que deseas eliminar este comentario?</h2>
+  <p>"{{ comentario.texto }}"</p>
+
+  <form method="post" style="margin-top: 20px;">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+    <a href="{% url 'detalle_objeto' comentario.objeto.id %}" class="btn btn-secondary">Cancelar</a>
+  </form>
+</div>
+{% endblock %}
